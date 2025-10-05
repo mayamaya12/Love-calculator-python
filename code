@@ -1,0 +1,33 @@
+def calculate_love_score():
+    print("💘 Welcome to the Love Calculator! 💘\n")
+
+    # Get input from users
+    name1 = input("Enter the first name: ").strip()
+    name2 = input("Enter the second name: ").strip()
+
+    # Combine and convert to lowercase
+    combined_names = (name1 + name2).lower()
+
+    # Count the letters for "TRUE"
+    true_count = sum(combined_names.count(letter) for letter in "true")
+
+    # Count the letters for "LOVE"
+    love_count = sum(combined_names.count(letter) for letter in "love")
+
+    # Combine them into a two-digit score
+    love_score = int(str(true_count) + str(love_count))
+
+    # Display results
+    print(f"\n{name1} ❤️ {name2}")
+    print(f"Your Love Score is: {love_score}\n")
+
+    # Add fun messages based on score range
+    if love_score < 10 or love_score > 90:
+        print("💥 You go together like coke and mentos!")
+    elif 40 <= love_score <= 50:
+        print("💖 You are alright together.")
+    else:
+        print("💕 There's definitely a spark!")
+
+# Run the program
+calculate_love_score()
